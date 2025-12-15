@@ -1,9 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, ChevronRight, Sparkles } from 'lucide-react';
 import CodeTerminal from './CodeTerminal';
 
 const Hero = () => {
+    const [downloading, setDownloading] = useState(false)
+    const downloadApp = () => {
+        setDownloading(true)
+        const anchorTag = document.createElement('a')
+        anchorTag.href = '/quizflow.apk'
+        anchorTag.download = 'quizflow.apk'
+        anchorTag.click()
+        setDownloading(false)
+    }
     return (
         <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-900 py-40 transition-colors duration-300">
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -46,9 +55,9 @@ const Hero = () => {
                             transition={{ delay: 0.4 }}
                             className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
                         >
-                            <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold flex items-center justify-center gap-2 transition-all transform hover:scale-105 shadow-lg shadow-blue-500/25">
+                            <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold flex items-center justify-center gap-2 transition-all transform hover:scale-105 shadow-lg shadow-blue-500/25" onClick={downloadApp} disabled={downloading}>
                                 <Download size={20} />
-                                Download App
+                                {downloading ? "Downloading..." : "Download App"}
                             </button>
                             {/* <button className="px-8 py-4 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-white rounded-full font-bold flex items-center justify-center gap-2 transition-all border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 backdrop-blur-sm">
                                 Learn More
