@@ -1,12 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import useOnClickOutside from '../hooks/useOnClickOutside';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const { theme, toggleTheme } = useTheme();
+    const navRef = useRef();
+    const triggerRef = useRef();
+
+    useOnClickOutside(navRef, (e) => {
+        if (triggerRef.current && triggerRef.current.contains(e.target)) {
+            return;
+        }
+        setIsMobileMenuOpen(false);
+    });
 
     useEffect(() => {
         const handleScroll = () => {
@@ -100,6 +110,7 @@ const Navbar = () => {
                         </button>
 
                         <button
+                            ref={triggerRef}
                             className="text-slate-800 dark:text-white p-2"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         >
@@ -113,6 +124,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isMobileMenuOpen && (
                     <motion.div
+                        ref={navRef}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
