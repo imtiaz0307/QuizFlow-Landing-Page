@@ -26,12 +26,17 @@ const Navbar = () => {
         e.preventDefault();
         const element = document.querySelector(href);
         if (element) {
-            const offsetTop = element.offsetTop;
+            const offset = 85;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - offset;
+
             window.scrollTo({
-                top: offsetTop,
+                top: offsetPosition,
                 behavior: 'smooth'
             });
-            setIsMobileMenuOpen(false);
+            setTimeout(() => {
+                setIsMobileMenuOpen(false);
+            }, 700);
         }
     };
 
