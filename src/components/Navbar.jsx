@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Download, Moon, Sun } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -47,7 +49,7 @@ const Navbar = () => {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-                    ? 'bg-slate-900/80 backdrop-blur-md border-b border-white/10 py-4 shadow-lg'
+                    ? 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10 py-4 shadow-lg'
                     : 'bg-transparent py-6'
                     }`}
             >
@@ -57,11 +59,11 @@ const Navbar = () => {
                         <motion.div
                             whileHover={{ rotate: 360 }}
                             transition={{ duration: 0.7, ease: "easeInOut" }}
-                            className="w-10 h-10 rounded-xl overflow-hidden shadow-lg border border-white/20"
+                            className="w-10 h-10 rounded-xl overflow-hidden shadow-lg border border-slate-200 dark:border-white/20"
                         >
                             <img src="/logo.png" alt="QuizFlow Logo" className="w-full h-full object-cover" />
                         </motion.div>
-                        <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                        <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-500">
                             QuizFlow
                         </span>
                     </div>
@@ -73,28 +75,37 @@ const Navbar = () => {
                                 key={link.name}
                                 href={link.href}
                                 onClick={(e) => handleScroll(e, link.href)}
-                                className="text-slate-300 hover:text-white transition-colors text-sm font-medium hover:tracking-wide duration-300"
+                                className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors text-sm font-medium hover:tracking-wide duration-300"
                             >
                                 {link.name}
                             </a>
                         ))}
-                        {/* <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-bold shadow-lg shadow-blue-500/20 transition-all flex items-center gap-2"
+
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                            aria-label="Toggle theme"
                         >
-                            <Download size={16} />
-                            Get App
-                        </motion.button> */}
+                            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                        </button>
                     </div>
 
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden text-white p-2"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    >
-                        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
+                    {/* Mobile Menu Button - Flex Container for Toggle and Menu */}
+                    <div className="flex items-center gap-4 md:hidden">
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                        >
+                            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                        </button>
+
+                        <button
+                            className="text-slate-800 dark:text-white p-2"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        >
+                            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        </button>
+                    </div>
                 </div>
             </motion.nav>
 
@@ -105,7 +116,7 @@ const Navbar = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="fixed top-[72px] left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-b border-white/10 md:hidden overflow-hidden"
+                        className="fixed top-[72px] left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 md:hidden overflow-hidden"
                     >
                         <div className="flex flex-col p-6 gap-4">
                             {navLinks.map((link) => (
@@ -113,7 +124,7 @@ const Navbar = () => {
                                     key={link.name}
                                     href={link.href}
                                     onClick={(e) => handleScroll(e, link.href)}
-                                    className="text-slate-300 hover:text-white text-lg font-medium py-2"
+                                    className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white text-lg font-medium py-2"
                                 >
                                     {link.name}
                                 </a>

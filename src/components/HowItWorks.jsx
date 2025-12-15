@@ -25,11 +25,11 @@ const steps = [
 
 const HowItWorks = () => {
     return (
-        <section id="how-it-works" className="py-24 bg-slate-900">
+        <section id="how-it-works" className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-20">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-4">How It Works</h2>
-                    <p className="text-slate-400">Mastering a new subject is as easy as 1-2-3.</p>
+                    <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">How It Works</h2>
+                    <p className="text-slate-600 dark:text-slate-400">Mastering a new subject is as easy as 1-2-3.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
@@ -47,12 +47,12 @@ const HowItWorks = () => {
                         >
                             <div className={`w-24 h-24 rounded-full ${step.color} shadow-lg shadow-${step.color.split('-')[1]}-500/30 flex items-center justify-center mb-8 relative z-10`}>
                                 {step.icon}
-                                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-slate-800 border-4 border-slate-900 flex items-center justify-center text-white font-bold">
+                                <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-white dark:bg-slate-800 border-4 border-slate-50 dark:border-slate-900 flex items-center justify-center text-slate-900 dark:text-white font-bold transition-colors duration-300">
                                     {index + 1}
                                 </div>
                             </div>
-                            <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
-                            <p className="text-slate-400 max-w-xs">{step.description}</p>
+                            <h3 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">{step.title}</h3>
+                            <p className="text-slate-600 dark:text-slate-400 max-w-xs">{step.description}</p>
                         </motion.div>
                     ))}
                 </div>

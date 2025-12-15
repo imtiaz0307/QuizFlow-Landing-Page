@@ -20,12 +20,12 @@ const screenshots = [
 
 const Showcase = () => {
     return (
-        <section id="showcase" className="py-24 bg-slate-950 overflow-hidden relative">
+        <section id="showcase" className="py-24 bg-slate-50 dark:bg-slate-950 overflow-hidden relative transition-colors duration-300">
             <div className="container mx-auto px-4 mb-16 text-center">
-                <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-600">
+                <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-600">
                     App Showcase
                 </h2>
-                <p className="text-slate-400 text-lg">Swipe through to explore the interface.</p>
+                <p className="text-slate-600 dark:text-slate-400 text-lg">Swipe through to explore the interface.</p>
             </div>
 
             <div className="relative w-full max-w-6xl mx-auto px-4">
@@ -52,7 +52,7 @@ const Showcase = () => {
                 >
                     {screenshots.map((src, index) => (
                         <SwiperSlide key={index} className="!w-64 !h-[500px] sm:!w-72 sm:!h-[580px]">
-                            <div className="w-full h-full rounded-2xl overflow-hidden border-4 border-slate-800 shadow-2xl relative bg-slate-900">
+                            <div className="w-full h-full rounded-2xl overflow-hidden border-4 border-slate-200 dark:border-slate-800 shadow-2xl relative bg-white dark:bg-slate-900">
                                 <img
                                     src={src}
                                     alt={`Screenshot ${index + 1}`}
